@@ -124,6 +124,7 @@ export function createRadio() {
   gain.connect(ctx.destination);
   let bufferPromise;
   let source;
+  let startedAt = 0;
   let disposed = false;
   return {
     async play() {
@@ -137,11 +138,13 @@ export function createRadio() {
         source.buffer = buffer;
         source.loop = true;
         source.connect(gain);
+        startedAt = ctx.currentTime;
         source.start();
       }
       await ctx.resume();
     },
     pause: () => ctx.suspend(),
+    time: () => source ? Math.max(0, ctx.currentTime - startedAt) : 0,
     volume(value) { gain.gain.setTargetAtTime(value, ctx.currentTime, 0.04); },
     dispose() { disposed = true; source?.stop(); void ctx.close(); },
   };

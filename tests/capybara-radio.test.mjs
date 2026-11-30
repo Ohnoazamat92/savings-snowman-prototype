@@ -35,6 +35,7 @@ test('радио повторяет один буфер, сохраняет по
     assert.equal(source.loop, true);
     assert.equal(source.started, true);
     contexts[0].currentTime = 19;
+    assert.equal(radio.time(), 19, 'анимация получает фактическое время музыки');
     await radio.pause();
     assert.equal(contexts[0].state, 'suspended');
     await radio.play();
