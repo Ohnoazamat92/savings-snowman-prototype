@@ -5,7 +5,7 @@ export default defineConfig({
   base: './',
   build: {
     outDir: "dist/client",
-    rollupOptions: { input: ['index.html', 'wish-tree.html', 'sphere-game.html', 'capybara-radio.html'] },
+    rollupOptions: { input: ['index.html', 'wish-tree.html', 'sphere-game.html', 'capybara-radio.html', 'radio-widget.html'] },
   },
   optimizeDeps: {
     include: ["react", "react-dom/client"],

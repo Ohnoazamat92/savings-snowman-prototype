@@ -45,11 +45,12 @@ export function App() {
       setPlaying(false);
     } finally { setBusy(false); }
   }
-  return <main className="radio-scene">
+  const embedded = window.parent !== window;
+  return <main className={embedded ? "radio-scene embedded" : "radio-scene"}>
     <Scene src={asset('capybara-radio/winter.png')} radio={radio} reducedMotion={reducedMotion} />
     {!reducedMotion && <div className="snowfall" aria-hidden="true">{Array.from({ length: 32 }, (_, i) => <i key={i} style={{ '--x': `${(i * 37.7) % 100}%`, '--size': `${2 + i % 4}px`, '--duration': `${14 + i % 11}s`, '--delay': `${-i * 2.3}s`, '--drift': `${40 + i % 5 * 15}px`, '--opacity': 0.2 + i % 4 * 0.15 }} />)}</div>}
     <div className="scene-control" onClick={toggle} aria-hidden="true" />
-    <a className="brand" href={`${import.meta.env.BASE_URL}index.html`} aria-label="На главную — Т-Банк"><img src={asset('a0f38bfae26eb8da.svg')} alt="" /></a>
+    <a className="brand" href={embedded ? undefined : `${import.meta.env.BASE_URL}index.html`} aria-label={embedded ? 'Т-Банк' : 'На главную — Т-Банк'}><img src={asset('a0f38bfae26eb8da.svg')} alt="" /></a>
     <button className={`disc-player ${playing ? 'is-playing' : ''}`} onClick={toggle} aria-label={playing ? 'Поставить музыку на паузу' : 'Включить музыку'} aria-busy={busy} aria-disabled={busy}>
       <img className="disc-art" src={asset('capybara-radio/winter-album.png')} alt="" />
       <span className="disc-info" aria-hidden="true">

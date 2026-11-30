@@ -20,3 +20,5 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.snowfall{display:none}}
 
 .disc-player.is-playing .disc-art{animation-play-state:running}@keyframes disc-turn{to{transform:rotate(360deg)}}
+.radio-scene.embedded{height:100dvh;min-height:0}
+@media(max-height:220px){.embedded :is(.disc-player,.greeting,.brand){visibility:hidden}.embedded .snowfall i{width:2px;height:2px}}
