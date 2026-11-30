@@ -81,7 +81,7 @@ void main(){
   gl_FragColor=vec4(color,1.0);
 }`;
 
-export function Scene({ src, radio, reducedMotion }) {
+export function Scene({ src, audio, reducedMotion }) {
   const canvas = useRef(null);
   const settings = useRef({ reducedMotion });
   settings.current = { reducedMotion };
@@ -123,7 +123,7 @@ export function Scene({ src, radio, reducedMotion }) {
         gl.uniform2f(uniforms.viewport, width, height);
         gl.uniform2f(uniforms.imageSize, image.naturalWidth, image.naturalHeight);
         gl.uniform1f(uniforms.ambient, elapsed);
-        gl.uniform1f(uniforms.music, radio.current?.time() || 0);
+        gl.uniform1f(uniforms.music, audio.currentTime);
         gl.uniform1f(uniforms.moving, settings.current.reducedMotion ? 0 : 1);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       };
@@ -160,7 +160,7 @@ export function Scene({ src, radio, reducedMotion }) {
     const lost = (event) => { event.preventDefault(); cancelAnimationFrame(frame); setReady(false); };
     element.addEventListener('webglcontextlost',lost);
     return () => { cleanup(); element.removeEventListener('webglcontextlost',lost); };
-  }, [src, radio]);
+  }, [src, audio]);
   return <>
     <img className="landscape" src={src} alt="Капибара в жёлтом пуховике и наушниках отдыхает на заснеженном холме рядом с радио и нарядной ёлкой" fetchPriority="high" />
     <canvas className="living-scene" ref={canvas} aria-hidden="true" style={{ visibility:ready?'visible':'hidden' }} />

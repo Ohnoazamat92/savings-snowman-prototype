@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App as Landing } from '../App.jsx';
+import { startRadio } from '../capybara-radio/playback.js';
 import '../styles.css';
 import './widget.css';
 
@@ -25,11 +26,8 @@ function Widget() {
     setSharing(false);
     shareButton.current?.focus({preventScroll:true});
   }
-  const frame = useRef(null);
   function openRadio() {
-    const scene = frame.current;
-    scene.dataset.startOnOpen = 'true';
-    scene.dispatchEvent(new Event('radio-open'));
+    startRadio(document.getElementById('winter-radio'));
     setExpanded(true);
   }
   function collapse() {
@@ -76,7 +74,7 @@ function Widget() {
     <Landing />
     <dialog className="winter-widget" data-expanded={expanded} ref={shell} aria-label="Зимнее радио"
       onCancel={e => {e.preventDefault(); if (sharing) closeShare(); else collapse();}}>
-      <iframe ref={frame} title="Зимнее лоуфай-радио" src="./capybara-radio.html" inert={!expanded || sharing} tabIndex={expanded && !sharing ? 0 : -1}
+      <iframe title="Зимнее лоуфай-радио" src="./capybara-radio.html" inert={!expanded || sharing} tabIndex={expanded && !sharing ? 0 : -1}
         onLoad={e => { e.currentTarget.contentDocument.addEventListener('keydown', event => {
           if (event.key === 'Escape') { event.preventDefault(); collapse(); }
         }); }} />
