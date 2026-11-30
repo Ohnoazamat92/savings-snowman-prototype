@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { createRadio } from './music.js';
 import { Scene } from './Scene.jsx';
 
@@ -12,7 +12,32 @@ export function App() {
   const [elapsed, setElapsed] = useState(0);
   const [duration, setDuration] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
-  useEffect(() => () => radio.current?.dispose(), []);
+  const openFromWidget = useEffectEvent(() => {
+    if (!playing && !busy) void toggle();
+  });
+  useEffect(() => {
+    const frame = window.frameElement;
+    function open() {
+      delete frame.dataset.startOnOpen;
+      openFromWidget();
+    }
+    if (frame) {
+      frame.addEventListener('radio-open', open);
+      if (frame.dataset.startOnOpen) open();
+    }
+    const warmup = frame && setTimeout(() => {
+      try {
+        radio.current ||= createRadio();
+        void radio.current.prepare().catch(() => {});
+      } catch { /* Playback can retry preparation on demand. */ }
+    }, 0);
+    return () => {
+      clearTimeout(warmup);
+      frame?.removeEventListener('radio-open', open);
+      radio.current?.dispose();
+      radio.current = null;
+    };
+  }, []);
   useEffect(() => {
     if (!playing) return;
     const update = () => {
@@ -32,12 +57,16 @@ export function App() {
   }, []);
   async function toggle() {
     if (busy) return;
-    setBusy(true); setError('');
+    setError('');
     try {
       radio.current ||= createRadio();
       setDuration(radio.current.duration());
-      if (playing) await radio.current.pause();
-      else await radio.current.play();
+      if (playing) {
+        setBusy(true);
+        await radio.current.pause();
+      } else {
+        await radio.current.play(() => setBusy(true));
+      }
       setPlaying(!playing);
     } catch {
       setError('Не удалось включить музыку. Нажмите на сцену ещё раз.');

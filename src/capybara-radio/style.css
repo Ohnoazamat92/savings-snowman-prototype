@@ -21,4 +21,13 @@
 
 .disc-player.is-playing .disc-art{animation-play-state:running}@keyframes disc-turn{to{transform:rotate(360deg)}}
 .radio-scene.embedded{height:100dvh;min-height:0}
-@media(max-height:220px){.embedded :is(.disc-player,.greeting,.brand){visibility:hidden}.embedded .snowfall i{width:2px;height:2px}}
+@media (max-height:220px) and (max-width:400px) {
+  .embedded :is(.disc-info,.greeting,.brand) { display:none; }
+  .embedded .disc-player {
+    top:10%; left:7%; bottom:auto; width:clamp(42px,29vw,70px); height:auto; aspect-ratio:1;
+    border:0; border-radius:50%; background:transparent; backdrop-filter:none;
+    box-shadow:0 2px 5px #16283d40;
+  }
+  .embedded .disc-art { top:0; }
+  .embedded .snowfall i { width:2px; height:2px; }
+}

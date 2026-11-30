@@ -7,7 +7,7 @@
   --radio-morph: 500ms cubic-bezier(.4,.1,.2,1);
 }
 html:has(.winter-widget[data-expanded=true]) { overflow: hidden; }
-.sphere-game-entry { bottom: calc(var(--radio-bottom) + var(--radio-height) + 6px); }
+.sphere-game-entry { display: none; }
 .winter-widget {
   box-sizing: border-box; position: fixed; inset: auto var(--radio-right) var(--radio-bottom) auto;
   z-index: 1002; margin: 0; padding: 0; width: var(--radio-width); height: var(--radio-height);

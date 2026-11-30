@@ -126,12 +126,21 @@ export function createRadio() {
   let source;
   let startedAt = 0;
   let disposed = false;
+  function prepare() {
+    bufferPromise ||= renderLoop().catch(error => {
+      bufferPromise = undefined;
+      throw error;
+    });
+    return bufferPromise;
+  }
   return {
-    async play() {
+    prepare,
+    async play(onUnlocked) {
       // Unlock in the click handler, before the offline render finishes (also on iOS).
       await ctx.resume();
-      bufferPromise ||= renderLoop();
-      const buffer = await bufferPromise;
+      if (disposed) return;
+      onUnlocked?.();
+      const buffer = await prepare();
       if (disposed) return;
       if (!source) {
         source = ctx.createBufferSource();

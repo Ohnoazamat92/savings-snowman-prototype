@@ -25,6 +25,13 @@ function Widget() {
     setSharing(false);
     shareButton.current?.focus({preventScroll:true});
   }
+  const frame = useRef(null);
+  function openRadio() {
+    const scene = frame.current;
+    scene.dataset.startOnOpen = 'true';
+    scene.dispatchEvent(new Event('radio-open'));
+    setExpanded(true);
+  }
   function collapse() {
     setSharing(false);
     setExpanded(false);
@@ -69,11 +76,11 @@ function Widget() {
     <Landing />
     <dialog className="winter-widget" data-expanded={expanded} ref={shell} aria-label="Зимнее радио"
       onCancel={e => {e.preventDefault(); if (sharing) closeShare(); else collapse();}}>
-      <iframe title="Зимнее лоуфай-радио" src="./capybara-radio.html" inert={!expanded || sharing} tabIndex={expanded && !sharing ? 0 : -1}
+      <iframe ref={frame} title="Зимнее лоуфай-радио" src="./capybara-radio.html" inert={!expanded || sharing} tabIndex={expanded && !sharing ? 0 : -1}
         onLoad={e => { e.currentTarget.contentDocument.addEventListener('keydown', event => {
           if (event.key === 'Escape') { event.preventDefault(); collapse(); }
         }); }} />
-      {!expanded && <button ref={launcher} className="winter-open" onClick={() => setExpanded(true)} aria-label="Развернуть зимнее радио">
+      {!expanded && <button ref={launcher} className="winter-open" onClick={openRadio} aria-label="Развернуть зимнее радио">
         <span>Зимнее радио</span><i><Icon type="expand"/></i>
       </button>}
       {expanded && <>
