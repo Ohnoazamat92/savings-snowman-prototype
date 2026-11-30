@@ -145,6 +145,7 @@ export function createRadio() {
     },
     pause: () => ctx.suspend(),
     time: () => source ? Math.max(0, ctx.currentTime - startedAt) : 0,
+    duration: () => DURATION,
     volume(value) { gain.gain.setTargetAtTime(value, ctx.currentTime, 0.04); },
     dispose() { disposed = true; source?.stop(); void ctx.close(); },
   };

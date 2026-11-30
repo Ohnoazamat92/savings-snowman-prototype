@@ -17,3 +17,13 @@ Create a polished cinematic wide landscape 16:9 hero image for a winter capybara
 ## Шрифт и знак
 
 Tinkoff Sans и SVG-знак переиспользованы из существующих ресурсов лендинга.
+
+## Обложка диска — 30 ноября 2026
+
+winter-album.png создан встроенным ImageGen специально под инструментальный лоуфай. Отдельная иллюстрация снежного вечера и тёплого окна, без капибары и повторения фоновой сцены. Диск медленно вращается при воспроизведении и сохраняет угол на паузе.
+
+Референс формы карточки: https://collectui.com/designs/music-player-ui-design-inspiration/9258dcbe-02f6-4a7e-86c6-6936afa56f53 (Vaun Blu).
+
+Точный промпт:
+
+Generate a premium music album compact disc asset, isolated on transparent background. Perfectly circular CD viewed exactly straight-on from above, no perspective, filling 96 percent of a square canvas. A fine silver iridescent outer rim, exact central metallic silver spindle ring 21 percent of diameter with a clean transparent center hole 9 percent of diameter. The disc is printed with ORIGINAL evocative winter instrumental lofi hip-hop album artwork, entirely unrelated to a capybara or mascot: an intimate hand painted cinematic illustration of one small warmly glowing amber apartment window in a dark petrol-blue snowy evening city, soft frosty branches, drifting large soft snowflakes, a tiny hazy coral moon, warm russet accents. Strong simple graphic composition legible at thumbnail size, nostalgic Japanese jazz vinyl album visual sensibility, tactile paper grain and subtle analog film halation, beautiful subdued blue-black / cream / burnt-orange palette. Window glow is the focal point. Rich but quiet, mellow warm Rhodes piano mood. Organic illustration, not glossy AI fantasy, not a photorealistic landscape, not a duplicate of any existing album. The image wraps across the printed disc around the central spindle. No people, no animals, no capybara, no yellow puffer, no text, no lettering, no UI, no rectangular cover outside the CD, no shadow outside the circle. Output transparent background outside the circular disc and in its central hole.
