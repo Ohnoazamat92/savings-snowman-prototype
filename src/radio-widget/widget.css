@@ -34,7 +34,7 @@ html:has(.winter-widget[data-expanded=true]) { overflow: hidden; }
 }
 .winter-note {
   position:absolute; z-index:-1; pointer-events:none;
-  width:34%; height:34%; left:33%; top:-17%;
+  width:34%; height:34%; left:43%; top:-17%;
   fill:#263b52; stroke:#fffffff0; stroke-width:2.6; paint-order:stroke;
   stroke-linejoin:round; opacity:0;
 }
@@ -47,10 +47,10 @@ html:has(.winter-widget[data-expanded=true]) { overflow: hidden; }
 }
 @keyframes note-rise {
   0% { translate:0 38%; rotate:-16deg; }
-  12% { translate:-28% -65%; rotate:-7deg; }
-  23.333% { translate:-24% -142%; rotate:8deg; }
-  34.667% { translate:0 -203%; rotate:12deg; }
-  48%, 100% { translate:10% -260%; rotate:2deg; }
+  12% { translate:5% -65%; rotate:-7deg; }
+  23.333% { translate:23% -142%; rotate:8deg; }
+  34.667% { translate:53% -203%; rotate:12deg; }
+  48%, 100% { translate:94% -260%; rotate:2deg; }
 }
 @keyframes note-breathe {
   0% { opacity:0; scale:.25; }
