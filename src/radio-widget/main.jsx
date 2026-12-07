@@ -9,7 +9,6 @@ const radioUrl = new URL('radio-widget.html#radio', location.href).href;
 const title = 'Снежный выходной — зимнее лоуфай-радио';
 function Icon({type}) {
   const shapes = {
-    expand: 'M14 5h5v5M19 5l-6 6M10 19H5v-5m0 5 6-6',
     collapse: 'M20 4l-6 6m0-5v5h5M4 20l6-6m-5 0h5v5',
     share: 'M12 15V3m-4 4 4-4 4 4M6 10H4v10h16V10h-2'
   };
@@ -37,16 +36,29 @@ function Widget() {
   }
   useLayoutEffect(() => {
     const dialog = shell.current;
-    if (dialog.open) dialog.close();
     if (expanded) {
-      dialog.showModal();
+      if (!dialog.matches(':modal')) {
+        if (dialog.open) dialog.close();
+        dialog.showModal();
+      }
       fold.current.focus({preventScroll:true});
-    } else {
-      // A non-modal dialog keeps the same scene and audio context alive in the corner.
-      dialog.setAttribute('open', '');
-      if (dialog.dataset.visited) launcher.current.focus({preventScroll:true});
+      return;
     }
-    if (expanded) dialog.dataset.visited = 'true';
+    document.getElementById('winter-radio').pause();
+    if (!dialog.matches(':modal')) {
+      dialog.setAttribute('open', '');
+      return;
+    }
+    // Keep the dialog in the top layer until its exit is painted.
+    let canceled = false;
+    const transitions = dialog.getAnimations();
+    Promise.allSettled(transitions.map(animation => animation.finished)).then(() => {
+      if (canceled) return;
+      dialog.close();
+      dialog.setAttribute('open', '');
+      launcher.current.focus({preventScroll:true});
+    });
+    return () => { canceled = true; };
   }, [expanded]);
   useEffect(() => {
     const navigate = () => setExpanded(location.hash === '#radio');
@@ -72,15 +84,13 @@ function Widget() {
   }
   return <>
     <Landing />
-    <dialog className="winter-widget" data-expanded={expanded} ref={shell} aria-label="Зимнее радио"
+    <button ref={launcher} className="winter-open" onClick={openRadio} aria-label="Развернуть зимнее радио" aria-haspopup="dialog" />
+    <dialog className="winter-widget" data-expanded={expanded} inert={!expanded} ref={shell} aria-label="Зимнее радио"
       onCancel={e => {e.preventDefault(); if (sharing) closeShare(); else collapse();}}>
       <iframe title="Зимнее лоуфай-радио" src="./capybara-radio.html" inert={!expanded || sharing} tabIndex={expanded && !sharing ? 0 : -1}
         onLoad={e => { e.currentTarget.contentDocument.addEventListener('keydown', event => {
           if (event.key === 'Escape') { event.preventDefault(); collapse(); }
         }); }} />
-      {!expanded && <button ref={launcher} className="winter-open" onClick={openRadio} aria-label="Развернуть зимнее радио">
-        <span>Зимнее радио</span><i><Icon type="expand"/></i>
-      </button>}
       {expanded && <>
         <div className="winter-actions">
           <button ref={shareButton} aria-expanded={sharing} aria-label="Поделиться радио" title="Поделиться радио" onClick={() => {setSharing(!sharing); setMessage(''); setManual(false);}}><Icon type="share"/></button>
