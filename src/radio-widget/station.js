@@ -1,11 +1,6 @@
 // Durations exclude MP3 encoder padding. All listeners use the same UTC epoch.
 export const tracks = [
-  { id:'hill', title:'Снежный выходной', src:'assets/capybara-radio/snowy-weekend.mp3', duration:1616842 / 32000 },
-  { id:'train', title:'Станция за окном', src:'radio-studies/tracks/night-carriage.mp3', duration:1498537 / 32000,
-    position:'76%', alt:'Капибара в наушниках у окна заснеженной станции' },
   { id:'hill', title:'Snowfall Study Lo-Fi', src:'radio-studies/tracks/snowfall-study-radio.mp3', duration:6323499 / 44100 },
-  { id:'sky', title:'Снег на орбите', src:'radio-studies/tracks/orbit-in-snow.mp3', duration:60,
-    position:'68%', alt:'Капибара сидит на снегу под дугой звёзд' },
 ];
 export const cycle = tracks.reduce((sum, track) => sum + track.duration, 0);
 
@@ -15,7 +10,7 @@ export function onAir(now = Date.now()) {
     if (offset < track.duration) return { track, offset, next:tracks[(index + 1) % tracks.length] };
     offset -= track.duration;
   }
-  return { track:tracks[0], offset:0, next:tracks[1] };
+  return { track:tracks[0], offset:0, next:tracks[1] ?? tracks[0] };
 }
 
 export function createStation(audio, base, update, clock = Date.now) {
@@ -36,7 +31,7 @@ export function createStation(audio, base, update, clock = Date.now) {
     const changed = track !== current;
     if (changed) {
       current = track;
-      audio.loop = false;
+      audio.loop = next === track;
       audio.src = base + track.src;
       update(track, listening, false);
       preload = null;
@@ -46,7 +41,7 @@ export function createStation(audio, base, update, clock = Date.now) {
     }
     if (changed && listening) play();
     const remaining = track.duration - offset;
-    if (remaining < 6 && !preload) {
+    if (next !== track && remaining < 6 && !preload) {
       preload = new Audio();
       preload.preload = 'auto';
       preload.src = base + next.src;

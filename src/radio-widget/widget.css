@@ -100,9 +100,9 @@ html:has(.winter-widget[data-expanded=true]) { overflow: hidden; }
 .radio-shield { position:absolute; left:max(28px,env(safe-area-inset-left)); top:max(22px,env(safe-area-inset-top)); width:30px; }
 .radio-wish {
   position:absolute; bottom:var(--radio-bottom); right:var(--radio-right); margin:0;
-  font-size:15px; line-height:1.25; text-align:right; color:#263c50; text-shadow:0 1px 7px #fff;
+  font-size:15px; line-height:1.25; text-align:right; color:#263c50; text-shadow:none;
 }
-.winter-widget:has(.radio-film) .radio-wish { color:white; text-shadow:0 1px 4px #071322,0 1px 12px #071322; }
+.winter-widget:has(.radio-film) .radio-wish { color:white; }
 .winter-widget .radio-now {
   position:absolute; bottom:max(28px,env(safe-area-inset-bottom)); left:max(40px,env(safe-area-inset-left));
   width:200px; height:200px; box-sizing:border-box; padding:0; overflow:hidden;
