@@ -27,9 +27,34 @@ html:has(.winter-widget[data-expanded=true]) { overflow: hidden; }
 .winter-widget :is(button,a,input):focus-visible { outline:3px solid #1778dc; outline-offset:-4px; }
 .winter-open {
   position:fixed; right:var(--radio-right); bottom:var(--radio-bottom); z-index:1001;
+  overflow:visible;
   width:var(--radio-size); height:var(--radio-size); padding:0; border:0; border-radius:50%;
   background:transparent; cursor:pointer; filter:drop-shadow(0 2px 3px #19314d38);
   animation:radio-arrive 300ms cubic-bezier(0,0,.4,.9) 250ms backwards;
+}
+.winter-note {
+  position:absolute; z-index:-1; pointer-events:none;
+  width:34%; height:34%; left:33%; top:-17%;
+  fill:#263b52; stroke:#fffffff0; stroke-width:2.6; paint-order:stroke;
+  stroke-linejoin:round; opacity:0;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .winter-note {
+    animation:note-rise 3.6s linear .55s infinite, note-breathe 3.6s ease-in-out .55s infinite;
+  }
+}
+@keyframes note-rise {
+  0% { translate:0 38%; rotate:-16deg; }
+  18% { translate:-28% -65%; rotate:-7deg; }
+  35% { translate:-24% -142%; rotate:8deg; }
+  52% { translate:0 -203%; rotate:12deg; }
+  72%, 100% { translate:10% -260%; rotate:2deg; }
+}
+@keyframes note-breathe {
+  0% { opacity:0; scale:.25; }
+  21% { opacity:1; scale:1; }
+  33% { opacity:1; scale:1.04; }
+  72%, 100% { opacity:0; scale:.38; }
 }
 .winter-open::before {
   content: ""; position:absolute; inset:0; border-radius:inherit;

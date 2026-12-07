@@ -84,7 +84,11 @@ function Widget() {
   }
   return <>
     <Landing />
-    <button ref={launcher} className="winter-open" onClick={openRadio} aria-label="Развернуть зимнее радио" aria-haspopup="dialog" />
+    <button ref={launcher} className="winter-open" onClick={openRadio} aria-label="Развернуть зимнее радио" aria-haspopup="dialog">
+      {!expanded && <svg className="winter-note" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M11 16V3.5a1.5 1.5 0 0 1 2.8-.75C16 6.6 22 6.3 20 13c-.3 1-1.6 1-1.8.1-.5-2.3-2.2-3.1-4.2-3.8v8.2c0 2.6-2.9 4.7-6.1 4.7-2.8 0-4.7-1.4-4.7-3.5 0-2.8 4.1-5 7.8-2.7Z" />
+      </svg>}
+    </button>
     <dialog className="winter-widget" data-expanded={expanded} inert={!expanded} ref={shell} aria-label="Зимнее радио"
       onCancel={e => {e.preventDefault(); if (sharing) closeShare(); else collapse();}}>
       <iframe title="Зимнее лоуфай-радио" src="./capybara-radio.html" inert={!expanded || sharing} tabIndex={expanded && !sharing ? 0 : -1}
