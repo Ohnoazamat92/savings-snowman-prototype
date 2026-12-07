@@ -40,21 +40,23 @@ html:has(.winter-widget[data-expanded=true]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion:no-preference) {
   .winter-note {
-    animation:note-rise 3.6s linear .55s infinite, note-breathe 3.6s ease-in-out .55s infinite;
+    /* Three launches 900 ms apart, then one second of rest after the last fade. */
+    animation:note-rise 5.4s linear infinite, note-breathe 5.4s ease-in-out infinite;
+    animation-delay:calc(.55s + var(--note-index) * .9s);
   }
 }
 @keyframes note-rise {
   0% { translate:0 38%; rotate:-16deg; }
-  18% { translate:-28% -65%; rotate:-7deg; }
-  35% { translate:-24% -142%; rotate:8deg; }
-  52% { translate:0 -203%; rotate:12deg; }
-  72%, 100% { translate:10% -260%; rotate:2deg; }
+  12% { translate:-28% -65%; rotate:-7deg; }
+  23.333% { translate:-24% -142%; rotate:8deg; }
+  34.667% { translate:0 -203%; rotate:12deg; }
+  48%, 100% { translate:10% -260%; rotate:2deg; }
 }
 @keyframes note-breathe {
   0% { opacity:0; scale:.25; }
-  21% { opacity:1; scale:1; }
-  33% { opacity:1; scale:1.04; }
-  72%, 100% { opacity:0; scale:.38; }
+  14% { opacity:1; scale:1; }
+  22% { opacity:1; scale:1.04; }
+  48%, 100% { opacity:0; scale:.38; }
 }
 .winter-open::before {
   content: ""; position:absolute; inset:0; border-radius:inherit;
