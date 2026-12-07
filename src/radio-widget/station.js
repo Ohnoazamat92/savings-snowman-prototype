@@ -4,8 +4,6 @@ export const tracks = [
   { id:'train', title:'Станция за окном', src:'radio-studies/tracks/night-carriage.mp3', duration:1498537 / 32000,
     position:'76%', alt:'Капибара в наушниках у окна заснеженной станции' },
   { id:'hill', title:'Snowfall Study Lo-Fi', src:'radio-studies/tracks/snowfall-study-radio.mp3', duration:6323499 / 44100 },
-  { id:'river', title:'Талая вода', src:'radio-studies/tracks/under-the-ice.mp3', duration:40,
-    position:'69%', alt:'Капибара касается лапой воды в зимней реке' },
   { id:'sky', title:'Снег на орбите', src:'radio-studies/tracks/orbit-in-snow.mp3', duration:60,
     position:'68%', alt:'Капибара сидит на снегу под дугой звёзд' },
 ];

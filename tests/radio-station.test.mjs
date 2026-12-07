@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
 import {tracks, onAir, cycle, createStation} from '../src/radio-widget/station.js';
 
-test('В эфире есть все четыре сцены и звуковые файлы, границы и повтор совпадают', () => {
-  assert.deepEqual(new Set(tracks.map(t=>t.id)), new Set(['hill','train','river','sky']));
+test('Эфир без реки и «Талой воды», файлы, границы и повтор совпадают', () => {
+  assert.deepEqual(new Set(tracks.map(t=>t.id)), new Set(['hill','train','sky']));
+  assert.ok(tracks.every(t => !t.src.includes('under-the-ice') && t.title !== 'Талая вода'));
   let start = 0;
   for (const [i, track] of tracks.entries()) {
     assert.ok(existsSync('public/'+track.src));

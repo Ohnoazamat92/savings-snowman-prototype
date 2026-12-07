@@ -45,10 +45,13 @@ export function LiveScene({ audio, track, sound, error, toggle, expanded }) {
     {expanded && <>
       <img className="radio-shield" src={base+'assets/a0f38bfae26eb8da.svg'} alt="Т-Банк" />
       <p className="radio-wish">С наступающим<br/>Новым годом!</p>
-      <button className="radio-now" onClick={toggle} aria-label={(sound ? 'Выключить звук' : 'Включить звук')+' · '+track.title}>
+      <button className="radio-now" data-sound={sound} onClick={toggle} aria-label={(sound ? 'Выключить звук' : 'Включить звук')+' · '+track.title}>
         <img src={base+'assets/capybara-radio/winter-album.png'} alt="" />
-        <span><small>В эфире</small><strong>{track.title}</strong></span>
-        <Speaker sound={sound}/>
+        <span className="radio-info" aria-hidden="true">
+          <small>В эфире</small>
+          <strong>{track.title}</strong>
+          <Speaker sound={sound}/>
+        </span>
       </button>
     </>}
     {error && <div className="radio-fail" role="status">Не удалось включить звук. Попробуйте ещё раз.</div>}
